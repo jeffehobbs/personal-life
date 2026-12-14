@@ -33,6 +33,7 @@
   let pool = [], roundIdx = 0, score = 0;
   let current = null, options = [], shown = 0, answered = false;
   let timers = [];
+  let usedDecoys = new Set();
 
   const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
   const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
@@ -54,12 +55,14 @@
     if (data.length < 6) { alert("Not enough quiz data loaded (check data.js)."); return; }
     pool = shuffle(data.slice()).slice(0, ROUNDS);
     roundIdx = 0; score = 0;
+    usedDecoys = new Set();
     showScreen("game");
     startRound();
   }
 
   function startRound() {
     clearTimers();
+    play("roundStart");
     answered = false; shown = 0;
     current = pool[roundIdx];
     options = buildOptions(current);
@@ -81,8 +84,19 @@
     );
     const sameCat = shuffle(all.filter((c) => c.category === answer.category));
     const others = shuffle(all.filter((c) => c.category !== answer.category));
-    // top up from other categories if this one is thin
-    const decoys = [...sameCat, ...others].slice(0, 2);
+    const fresh = (arr) => arr.filter((c) => !usedDecoys.has(c.page));
+    const stale = (arr) => arr.filter((c) => usedDecoys.has(c.page));
+    // Prefer decoys not yet used this game, so consecutive rounds don't show
+    // nearly identical answer sets (thin categories used to repeat them).
+    const decoys = [];
+    for (const group of [fresh(sameCat), fresh(others), stale(sameCat), stale(others)]) {
+      for (const c of group) {
+        if (decoys.length >= 2) break;
+        if (!decoys.includes(c)) decoys.push(c);
+      }
+      if (decoys.length >= 2) break;
+    }
+    decoys.forEach((d) => usedDecoys.add(d.page));
     return shuffle([answer, ...decoys]);
   }
 
@@ -154,6 +168,7 @@
     el.countdown.classList.add("hidden");
     el.title.textContent = current.title;
     el.title.classList.remove("fadein"); void el.title.offsetWidth; el.title.classList.add("fadein");
+    play(correct ? "correct" : "wrong");
 
     const buttons = [...el.answers.children];
     buttons.forEach((b, i) => {
@@ -196,6 +211,7 @@
 
   function endGame() {
     clearTimers();
+    play("gameOver");
     showScreen("end");
     const rankText = (RANKS.find(([min]) => score >= min) || RANKS[RANKS.length - 1])[1];
     el.endLead.innerHTML = `You finished all ${ROUNDS} rounds of <em>Personal Life</em>.`;
@@ -212,6 +228,57 @@
     }
   }
 
+  /* ---- Sound effects: synthesized with Web Audio (no files, kept subtle) ---- */
+  let audioCtx = null;
+  let muted = localStorage.getItem("personalLifeMuted") === "1";
+
+  function ac() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  function tone(freq, when, dur, type, vol, glideTo) {
+    const c = ac();
+    const t = c.currentTime + when;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(c.destination);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  const sfx = {
+    roundStart() { // "ding-di" bell
+      tone(784, 0, 0.16, "sine", 0.09);
+      tone(1047, 0.13, 0.22, "sine", 0.09);
+    },
+    correct() { // rising major arpeggio chime
+      [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.085, 0.18, "triangle", 0.1));
+    },
+    wrong() { // descending buzz
+      tone(196, 0, 0.2, "sawtooth", 0.05, 155);
+      tone(155, 0.18, 0.3, "sawtooth", 0.05, 98);
+    },
+    gameOver() { // short closing fanfare
+      [523, 659, 784].forEach((f, i) => tone(f, i * 0.12, 0.2, "triangle", 0.1));
+      tone(1047, 0.36, 0.55, "triangle", 0.11);
+      tone(1568, 0.36, 0.55, "sine", 0.04);
+    },
+  };
+
+  function play(name) {
+    if (muted) return;
+    try { sfx[name](); } catch (err) { /* audio unavailable — play silently */ }
+  }
+
   // wiring
   $("btn-start").addEventListener("click", startGame);
   $("btn-again").addEventListener("click", startGame);
@@ -225,4 +292,14 @@
 
   const hs = highScore();
   el.startHigh.textContent = hs > 0 ? `High score to beat: ${hs}` : "";
+
+  const muteBtn = $("btn-mute");
+  function renderMute() { muteBtn.textContent = muted ? "🔇" : "🔊"; }
+  muteBtn.addEventListener("click", () => {
+    muted = !muted;
+    localStorage.setItem("personalLifeMuted", muted ? "1" : "0");
+    renderMute();
+    if (!muted) play("roundStart"); // confirmation chirp, also unlocks audio
+  });
+  renderMute();
 })();
