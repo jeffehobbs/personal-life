@@ -41,6 +41,13 @@ runtime. The dataset is rebuilt with build-time scripts:
 5. `node curate.mjs` — merges all `raw-data*.json` files, dedupes, filters to
    pages with 2–8 subheadings, and writes the final `data.js`.
 
+## Images
+
+`node build-images.mjs` regenerates everything in `img/` from two master art
+files (`splash.png` and `icon.png`; kept outside the repo): the `og:image`
+JPG (1200×630), PWA icons (512/192), apple-touch-icon, and favicon. Requires
+`npm install` (sharp).
+
 ## Data & attribution
 
 Section headings are sourced from [Wikipedia](https://en.wikipedia.org) and are
