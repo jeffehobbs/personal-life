@@ -24,17 +24,22 @@ Just open `index.html` in a browser — no server or build step required.
 ## How the data is built
 
 The game ships with a baked-in dataset (`data.js`) and never calls Wikipedia at
-runtime. The dataset is rebuilt with three build-time scripts:
+runtime. The dataset is rebuilt with build-time scripts:
 
-1. `candidates*.mjs` — curated lists of Wikipedia page titles, tagged by category
-   (history, music, film, sports).
-2. `node fetch-data.mjs candidatesN.mjs raw-dataN.json` — fetches each article's
+1. `candidates.mjs`, `candidates2.mjs`, `candidates3.mjs` — curated lists of
+   Wikipedia page titles, tagged by category (history, music, film, sports).
+2. `node discover.mjs` — discovers more candidates by searching Wikipedia for
+   pages whose wikitext contains a "Personal life" heading in a given category
+   (`insource:` + `incategory:`), writing `candidates4.mjs`.
+3. `node rank-fame.mjs` — ranks discovered candidates by real Wikipedia
+   pageviews (last full month) and keeps only the most famous per category.
+4. `node fetch-data.mjs candidatesN.mjs raw-dataN.json` — fetches each article's
    rendered HTML from Wikipedia's REST API
    (`https://en.wikipedia.org/api/rest_v1/page/html/{Title}`), extracts the
    "Personal life" section's subheadings, and saves them to JSON. Requests are
    politely spaced (1.5s) with retry/backoff for rate limits.
-3. `node curate.mjs` — merges all `raw-data*.json` files, dedupes, filters to
-   pages with 3–8 subheadings, and writes the final `data.js`.
+5. `node curate.mjs` — merges all `raw-data*.json` files, dedupes, filters to
+   pages with 2–8 subheadings, and writes the final `data.js`.
 
 ## Data & attribution
 

@@ -82,16 +82,35 @@
   }
   .nextbtn:hover { background: #2a4b8d; }
 
-  /* Start / end screens */
-  .center-card { text-align: center; padding: 40px 24px; }
-  .center-card .big { font-size: 3em; margin: 10px 0; }
-  .center-card p { margin: 8px 0; color: var(--wiki-muted); }
+  /* Start / end screens (Wikipedia-article style) */
+  .wiki-body p { line-height: 1.6; margin-bottom: 10px; }
+  .wiki-body ul { margin: 0 0 10px 26px; line-height: 1.6; }
+  .wiki-body li { margin-bottom: 4px; }
+  .hatnote { font-size: .85em; font-style: italic; color: var(--wiki-muted); margin: -8px 0 12px; }
+  .infobox {
+    float: right; clear: right; margin: 0 0 12px 18px; width: 240px;
+    border: 1px solid var(--wiki-border); border-radius: 2px;
+    background: var(--wiki-bg); font-size: .9em;
+  }
+  .infobox .ib-title {
+    text-align: center; font-weight: 700; padding: 6px 8px; font-size: 1.1em;
+    border-bottom: 1px solid var(--wiki-border);
+    font-family: "Linux Libertine", Georgia, serif;
+  }
+  .infobox table { width: 100%; border-collapse: collapse; }
+  .infobox th, .infobox td {
+    padding: 5px 8px; border-top: 1px solid #eaecf0; text-align: left; vertical-align: top;
+  }
+  .infobox th { font-weight: 600; color: var(--wiki-muted); width: 42%; }
+  .clear { clear: both; }
   .startbtn {
-    font: inherit; font-size: 1.1em; padding: 10px 28px; margin-top: 16px; cursor: pointer;
+    font: inherit; font-size: 1.05em; padding: 9px 24px; margin-top: 6px; cursor: pointer;
     background: var(--accent); color: #fff; border: none; border-radius: 2px;
   }
   .startbtn:hover { background: #2a4b8d; }
-  .rank { font-family: "Linux Libertine", Georgia, serif; font-size: 1.5em; color: var(--accent); }
+  @media (max-width: 520px) {
+    .infobox { float: none; width: 100%; margin: 0 0 12px; }
+  }
   .hidden { display: none; }
   .countdown { font-size: .85em; color: var(--wiki-muted); margin-top: 8px; }
   footer { color: var(--wiki-muted); font-size: .8em; padding: 14px; text-align: center; }
@@ -101,18 +120,26 @@
 <div class="page">
 
   <!-- START SCREEN -->
-  <div id="screen-start" class="article center-card">
-    <h1 class="title" style="border:none;">Personal Life</h1>
-    <div class="big">🕵️</div>
+  <div id="screen-start" class="article wiki-body">
+    <h1 class="title">Personal Life</h1>
+    <p class="hatnote">From Personal Life, the free quiz about famous personal lives</p>
     <p><strong>Who is it?</strong> Each round shows you the section headings from a
        celebrity's Wikipedia <em>“Personal life”</em> section — one at a time.
        The article title stays redacted until you answer.</p>
-    <p>10 rounds. Answer early for more points: the first heading is worth <strong>5</strong>,
-       and the value drops to <strong>1</strong> once five headings are showing.
-       Miss the whole section and you score <strong>0</strong>.</p>
+    <h2 class="pl">How to play</h2>
+    <ul>
+      <li>Ten rounds per game. Each round gives you three possible answers.</li>
+      <li>Headings appear one at a time. Press <strong>1</strong>, <strong>2</strong> or
+          <strong>3</strong> (or click an answer) at any point to lock it in.</li>
+      <li>Let the whole section finish without answering and the round scores
+          <strong>0</strong>.</li>
+    </ul>
+    <h2 class="pl">Scoring</h2>
+    <p>Answering after the first heading is worth <strong>5 points</strong>; the value
+       drops by one for every heading shown, bottoming out at <strong>1 point</strong>
+       once five headings are on the screen. The sooner you guess, the more you earn.</p>
     <p id="start-highscore"></p>
     <button class="startbtn" id="btn-start">Start the quiz</button>
-    <p style="font-size:.85em;margin-top:10px;">Tip: press <strong>1</strong>, <strong>2</strong> or <strong>3</strong> to answer.</p>
   </div>
 
   <!-- GAME SCREEN -->
@@ -133,12 +160,20 @@
   </div>
 
   <!-- END SCREEN -->
-  <div id="screen-end" class="article center-card hidden">
-    <h1 class="title" style="border:none;">Final score</h1>
-    <div class="big" id="end-score">0</div>
-    <p>out of 50 possible</p>
-    <p class="rank" id="end-rank"></p>
+  <div id="screen-end" class="article wiki-body hidden">
+    <h1 class="title">Final score</h1>
+    <p class="hatnote">From Personal Life, the free quiz about famous personal lives</p>
+    <div class="infobox">
+      <div class="ib-title">Result</div>
+      <table>
+        <tr><th>Score</th><td id="end-score">0 / 50</td></tr>
+        <tr><th>Rank</th><td id="end-rank">—</td></tr>
+        <tr><th>High score</th><td id="end-best">—</td></tr>
+      </table>
+    </div>
+    <p id="end-lead"></p>
     <p id="end-highscore"></p>
+    <div class="clear"></div>
     <button class="startbtn" id="btn-again">Play again</button>
   </div>
 

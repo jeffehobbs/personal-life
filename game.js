@@ -12,7 +12,8 @@
     meta: $("roundmeta"),
     headings: $("headings"), answers: $("answers"), feedback: $("feedback"),
     countdown: $("countdown"), startHigh: $("start-highscore"),
-    endScore: $("end-score"), endRank: $("end-rank"), endHigh: $("end-highscore"),
+    endLead: $("end-lead"), endScore: $("end-score"), endRank: $("end-rank"),
+    endBest: $("end-best"), endHigh: $("end-highscore"),
   };
 
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -49,7 +50,7 @@
   }
 
   function startGame() {
-    const data = (window.QUIZ_DATA || []).filter((c) => c.subheadings && c.subheadings.length >= 3);
+    const data = (window.QUIZ_DATA || []).filter((c) => c.subheadings && c.subheadings.length >= 2);
     if (data.length < 6) { alert("Not enough quiz data loaded (check data.js)."); return; }
     pool = shuffle(data.slice()).slice(0, ROUNDS);
     roundIdx = 0; score = 0;
@@ -76,7 +77,7 @@
     // Exclude everyone who is an answer later in this game (no spoilers).
     const answerPages = new Set(pool.map((c) => c.page));
     const all = (window.QUIZ_DATA || []).filter(
-      (c) => !answerPages.has(c.page) && c.subheadings.length >= 3
+      (c) => !answerPages.has(c.page) && c.subheadings.length >= 2
     );
     const sameCat = shuffle(all.filter((c) => c.category === answer.category));
     const others = shuffle(all.filter((c) => c.category !== answer.category));
@@ -196,11 +197,19 @@
   function endGame() {
     clearTimers();
     showScreen("end");
-    el.endScore.textContent = score;
-    el.endRank.textContent = (RANKS.find(([min]) => score >= min) || RANKS[RANKS.length - 1])[1];
+    const rankText = (RANKS.find(([min]) => score >= min) || RANKS[RANKS.length - 1])[1];
+    el.endLead.innerHTML = `You finished all ${ROUNDS} rounds of <em>Personal Life</em>.`;
+    el.endScore.textContent = `${score} / 50`;
+    el.endRank.textContent = rankText;
     const prev = highScore();
-    if (score > prev) { setHigh(score); el.endHigh.innerHTML = `🏆 New high score! (previous best: ${prev})`; }
-    else { el.endHigh.textContent = `High score: ${prev}`; }
+    if (score > prev) {
+      setHigh(score);
+      el.endBest.textContent = String(score);
+      el.endHigh.innerHTML = `🏆 <strong>New high score!</strong> Previous best: ${prev}.`;
+    } else {
+      el.endBest.textContent = String(prev);
+      el.endHigh.textContent = "";
+    }
   }
 
   // wiring
