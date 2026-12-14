@@ -228,55 +228,103 @@
     }
   }
 
-  /* ---- Sound effects: synthesized with Web Audio (no files, kept subtle) ---- */
-  let audioCtx = null;
+  /* ---- Sound effects ----
+     Each effect is synthesized at load time into a tiny WAV data-URI and
+     played through Audio elements. Two reasons for Audio elements instead
+     of Web Audio: iPhone's mute switch mutes Web Audio output, while the
+     known iOS workaround (a near-silent "unlock" clip played inside the
+     first user gesture) targets the HTML-audio path. Everything is
+     generated in code — no audio files, works offline. Kept subtle. */
   let muted = localStorage.getItem("personalLifeMuted") === "1";
 
-  function ac() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    return audioCtx;
+  const SR = 22050;
+
+  // Render a clip from note specs into a WAV data-URI.
+  // note: { freq, at, dur, type, vol, glideTo }
+  function renderClip(notes, totalDur) {
+    const n = Math.ceil(totalDur * SR);
+    const buf = new Float32Array(n);
+    for (const note of notes) {
+      const start = Math.floor(note.at * SR);
+      const len = Math.floor(note.dur * SR);
+      const type = note.type || "sine";
+      const vol = note.vol == null ? 0.1 : note.vol;
+      let phase = 0;
+      for (let i = 0; i < len; i++) {
+        const idx = start + i;
+        if (idx >= n) break;
+        const t = i / len;
+        const f = note.glideTo ? note.freq * Math.pow(note.glideTo / note.freq, t) : note.freq;
+        phase += (2 * Math.PI * f) / SR;
+        let s;
+        if (type === "triangle") s = (2 / Math.PI) * Math.asin(Math.sin(phase));
+        else if (type === "sawtooth") s = 2 * ((phase / (2 * Math.PI)) % 1) - 1;
+        else s = Math.sin(phase);
+        const attack = Math.min(1, i / (0.015 * SR));
+        buf[idx] += s * vol * attack * Math.pow(1 - t, 1.6);
+      }
+    }
+    const bytes = 44 + n * 2;
+    const v = new DataView(new ArrayBuffer(bytes));
+    const str = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+    str(0, "RIFF"); v.setUint32(4, bytes - 8, true); str(8, "WAVE");
+    str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true); v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    str(36, "data"); v.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) {
+      const s = Math.max(-1, Math.min(1, buf[i]));
+      v.setInt16(44 + i * 2, Math.round(s * 32767), true);
+    }
+    const u8 = new Uint8Array(v.buffer);
+    let bin = "";
+    for (let i = 0; i < u8.length; i += 8192) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 8192));
+    return "data:audio/wav;base64," + btoa(bin);
   }
 
-  function tone(freq, when, dur, type, vol, glideTo) {
-    const c = ac();
-    const t = c.currentTime + when;
-    const o = c.createOscillator();
-    const g = c.createGain();
-    o.type = type;
-    o.frequency.setValueAtTime(freq, t);
-    if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, t + dur);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g);
-    g.connect(c.destination);
-    o.start(t);
-    o.stop(t + dur + 0.05);
-  }
-
-  const sfx = {
-    roundStart() { // "ding-di" bell
-      tone(784, 0, 0.16, "sine", 0.09);
-      tone(1047, 0.13, 0.22, "sine", 0.09);
-    },
-    correct() { // rising major arpeggio chime
-      [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.085, 0.18, "triangle", 0.1));
-    },
-    wrong() { // descending buzz
-      tone(196, 0, 0.2, "sawtooth", 0.05, 155);
-      tone(155, 0.18, 0.3, "sawtooth", 0.05, 98);
-    },
-    gameOver() { // short closing fanfare
-      [523, 659, 784].forEach((f, i) => tone(f, i * 0.12, 0.2, "triangle", 0.1));
-      tone(1047, 0.36, 0.55, "triangle", 0.11);
-      tone(1568, 0.36, 0.55, "sine", 0.04);
-    },
+  const clips = {
+    roundStart: renderClip([ // "ding-di" bell
+      { freq: 784, at: 0, dur: 0.16, vol: 0.09 },
+      { freq: 1047, at: 0.13, dur: 0.22, vol: 0.09 },
+    ], 0.45),
+    correct: renderClip( // rising major arpeggio chime
+      [523, 659, 784, 1047].map((f, i) => ({ freq: f, at: i * 0.085, dur: 0.18, type: "triangle", vol: 0.1 })),
+      0.6
+    ),
+    wrong: renderClip([ // descending buzz
+      { freq: 196, at: 0, dur: 0.2, type: "sawtooth", vol: 0.05, glideTo: 155 },
+      { freq: 155, at: 0.18, dur: 0.3, type: "sawtooth", vol: 0.05, glideTo: 98 },
+    ], 0.55),
+    gameOver: renderClip([ // short closing fanfare
+      { freq: 523, at: 0, dur: 0.2, type: "triangle", vol: 0.1 },
+      { freq: 659, at: 0.12, dur: 0.2, type: "triangle", vol: 0.1 },
+      { freq: 784, at: 0.24, dur: 0.2, type: "triangle", vol: 0.1 },
+      { freq: 1047, at: 0.36, dur: 0.55, type: "triangle", vol: 0.11 },
+      { freq: 1568, at: 0.36, dur: 0.55, vol: 0.04 },
+    ], 1.0),
+    // Near-inaudible clip played once inside the first user gesture; on iOS
+    // it nudges the audio session toward "media playback" so effects can
+    // sound even with the physical mute switch on.
+    unlock: renderClip([{ freq: 440, at: 0, dur: 0.03, vol: 0.001 }], 0.05),
   };
+
+  const keepAlive = []; // iOS can garbage-collect Audio objects mid-playback
+  let unlocked = false;
 
   function play(name) {
     if (muted) return;
-    try { sfx[name](); } catch (err) { /* audio unavailable — play silently */ }
+    try {
+      if (!unlocked) {
+        unlocked = true;
+        const u = new Audio(clips.unlock);
+        keepAlive.push(u);
+        u.play().catch(() => {});
+      }
+      const a = new Audio(clips[name]);
+      keepAlive.push(a);
+      if (keepAlive.length > 24) keepAlive.shift();
+      a.play().catch(() => {});
+    } catch (err) { /* audio unavailable — play silently */ }
   }
 
   // wiring
