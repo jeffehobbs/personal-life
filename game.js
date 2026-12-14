@@ -30,6 +30,7 @@
     [0, "Needs Work"],
   ];
 
+  let mode = "timed"; // "timed" or "timerless"
   let pool = [], roundIdx = 0, score = 0;
   let current = null, options = [], shown = 0, answered = false;
   let timers = [];
@@ -50,7 +51,8 @@
     if (bump) { el.points.classList.remove("bump"); void el.points.offsetWidth; el.points.classList.add("bump"); }
   }
 
-  function startGame() {
+  function startGame(m) {
+    if (m === "timed" || m === "timerless") mode = m;
     const data = (window.QUIZ_DATA || []).filter((c) => c.subheadings && c.subheadings.length >= 2);
     if (data.length < 6) { alert("Not enough quiz data loaded (check data.js)."); return; }
     pool = shuffle(data.slice()).slice(0, ROUNDS);
@@ -71,6 +73,19 @@
     el.headings.innerHTML = "";
     el.feedback.innerHTML = "";
     el.countdown.classList.add("hidden");
+    if (mode === "timerless") {
+      // All subheadings at once, shuffled — no timers anywhere in this mode.
+      shown = current.subheadings.length;
+      for (const h of shuffle(current.subheadings.slice())) {
+        const node = document.createElement("h3");
+        node.className = "sub fadein";
+        node.textContent = h;
+        el.headings.appendChild(node);
+      }
+      renderOptions();
+      updateMeta();
+      return;
+    }
     renderOptions();
     updateMeta();
     later(revealNextHeading, FIRST_DELAY);
@@ -117,6 +132,12 @@
 
   function updateMeta() {
     const total = current.subheadings.length;
+    if (mode === "timerless") {
+      el.meta.innerHTML =
+        `This “Personal life” section has <strong>${total}</strong> subheading${total === 1 ? "" : "s"}, scrambled. ` +
+        `Every correct answer is worth <strong>5</strong> pts.`;
+      return;
+    }
     const potential = shown === 0 ? null : pointsFor(shown);
     el.meta.innerHTML =
       `This “Personal life” section has <strong>${total}</strong> subheading${total === 1 ? "" : "s"}. ` +
@@ -179,7 +200,7 @@
 
     let html;
     if (correct) {
-      const pts = pointsFor(shown);
+      const pts = mode === "timerless" ? 5 : pointsFor(shown);
       score += pts;
       updateHud(true);
       html = `<span class="verdict good">Correct! +${pts} pt${pts === 1 ? "" : "s"}</span> ` +
@@ -328,8 +349,9 @@
   }
 
   // wiring
-  $("btn-start").addEventListener("click", startGame);
-  $("btn-again").addEventListener("click", startGame);
+  $("btn-start").addEventListener("click", () => startGame("timed"));
+  $("btn-start-timerless").addEventListener("click", () => startGame("timerless"));
+  $("btn-again").addEventListener("click", () => startGame()); // replay same mode
   document.addEventListener("keydown", (e) => {
     if (!el.game.classList.contains("hidden") && !answered && ["1", "2", "3"].includes(e.key)) {
       choose(Number(e.key) - 1);

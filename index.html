@@ -123,6 +123,11 @@
     background: var(--accent); color: #fff; border: none; border-radius: 2px;
   }
   .startbtn:hover { background: #2a4b8d; }
+  .startbtns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .startbtn.secondary {
+    background: transparent; color: var(--accent); border: 1px solid var(--accent);
+  }
+  .startbtn.secondary:hover { background: #eaf3ff; }
   @media (max-width: 520px) {
     .infobox { float: none; width: 100%; margin: 0 0 12px; }
   }
@@ -159,8 +164,14 @@
     <p>Answering after the first heading is worth <strong>5 points</strong>; the value
        drops by one for every heading shown, bottoming out at <strong>1 point</strong>
        once five headings are on the screen. The sooner you guess, the more you earn.</p>
+    <p>Prefer to skip the clock? <strong>Timerless mode</strong> shows the whole section
+       at once, scrambled — no timers, and every correct answer is worth
+       <strong>5 points</strong>.</p>
     <p id="start-highscore"></p>
-    <button class="startbtn" id="btn-start">Start the quiz</button>
+    <div class="startbtns">
+      <button class="startbtn" id="btn-start">Start the quiz</button>
+      <button class="startbtn secondary" id="btn-start-timerless">Timerless mode</button>
+    </div>
   </div>
 
   <!-- GAME SCREEN -->

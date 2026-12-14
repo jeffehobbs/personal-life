@@ -14,6 +14,9 @@ for more points.
 - Scoring: answering after the 1st heading is worth **5 points**, dropping to
   **1 point** once five headings are showing. Run out of time and you score **0**.
 - The article title stays redacted until you answer.
+- **Timerless mode** (secondary button on the title screen): the whole section
+  appears at once, scrambled, with no timers — every correct answer is worth a
+  flat **5 points**.
 - Keyboard: press **1**, **2**, or **3** to answer.
 
 ## Running locally
