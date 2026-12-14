@@ -1,0 +1,44 @@
+# Personal Life 🕵️
+
+A web quiz game: identify a celebrity from the section headings of their Wikipedia
+**“Personal life”** article section. Headings stream in one at a time — answer early
+for more points.
+
+**Play:** https://jeffehobbs.github.io/personal-life/
+
+## How to play
+
+- 10 rounds per game. Each round shows the subheadings from one celebrity's
+  Wikipedia "Personal life" section, revealed one at a time (~4 seconds apart).
+- You get 3 choices, always plausible — decoys come from the same corner of fame.
+- Scoring: answering after the 1st heading is worth **5 points**, dropping to
+  **1 point** once five headings are showing. Run out of time and you score **0**.
+- The article title stays redacted until you answer.
+- Keyboard: press **1**, **2**, or **3** to answer.
+
+## Running locally
+
+Just open `index.html` in a browser — no server or build step required.
+(Or serve it: `python3 -m http.server 8000`.)
+
+## How the data is built
+
+The game ships with a baked-in dataset (`data.js`) and never calls Wikipedia at
+runtime. The dataset is rebuilt with three build-time scripts:
+
+1. `candidates*.mjs` — curated lists of Wikipedia page titles, tagged by category
+   (history, music, film, sports).
+2. `node fetch-data.mjs candidatesN.mjs raw-dataN.json` — fetches each article's
+   rendered HTML from Wikipedia's REST API
+   (`https://en.wikipedia.org/api/rest_v1/page/html/{Title}`), extracts the
+   "Personal life" section's subheadings, and saves them to JSON. Requests are
+   politely spaced (1.5s) with retry/backoff for rate limits.
+3. `node curate.mjs` — merges all `raw-data*.json` files, dedupes, filters to
+   pages with 3–8 subheadings, and writes the final `data.js`.
+
+## Data & attribution
+
+Section headings are sourced from [Wikipedia](https://en.wikipedia.org) and are
+licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Each round links to the full article. This is a fan-made project and is not
+affiliated with the Wikimedia Foundation.

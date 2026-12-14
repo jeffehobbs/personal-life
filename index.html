@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Life — the Wikipedia quiz</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>">
+<style>
+  :root {
+    --wiki-bg: #f8f9fa; --wiki-paper: #ffffff; --wiki-border: #a2a9b1;
+    --wiki-link: #3366cc; --wiki-text: #202122; --wiki-muted: #54595d;
+    --accent: #3366cc; --good: #14866d; --bad: #d73333;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--wiki-bg); color: var(--wiki-text);
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  }
+  .page { width: 100%; max-width: 760px; padding: 16px; flex: 1; }
+
+  /* Wikipedia-ish article chrome */
+  .article {
+    background: var(--wiki-paper); border: 1px solid var(--wiki-border);
+    border-radius: 2px; padding: 20px 24px 28px;
+  }
+  h1.title {
+    font-family: "Linux Libertine", "Georgia", "Times New Roman", serif;
+    font-weight: normal; font-size: 1.9em; line-height: 1.3;
+    border-bottom: 1px solid #a2a9b1; padding-bottom: 4px; margin-bottom: 12px;
+  }
+  .article h2.pl {
+    font-family: "Linux Libertine", "Georgia", "Times New Roman", serif;
+    font-weight: normal; font-size: 1.45em; margin: 18px 0 6px;
+    border-bottom: 1px solid #a2a9b1; padding-bottom: 2px;
+  }
+  .article h3.sub {
+    font-family: "Linux Libertine", "Georgia", "Times New Roman", serif;
+    font-weight: normal; font-size: 1.15em; margin: 14px 0 4px;
+  }
+  .article p.blurb { color: var(--wiki-muted); font-size: .92em; margin-bottom: 10px; }
+  .fadein { animation: fadein .5s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* HUD */
+  .hud {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; font-size: .95em; color: var(--wiki-muted);
+  }
+  .hud .points { font-weight: 700; color: var(--accent); font-size: 1.15em; }
+  .hud .points.bump { animation: bump .4s ease; }
+  @keyframes bump { 30% { transform: scale(1.35); } }
+
+  /* Answer buttons */
+  .roundmeta { color: var(--wiki-muted); font-size: .9em; margin-bottom: 10px; }
+  .answers { display: grid; gap: 10px; margin: 0 0 20px; }
+  .answers button {
+    font: inherit; text-align: left; padding: 12px 14px; cursor: pointer;
+    background: var(--wiki-paper); border: 1px solid var(--wiki-border); border-radius: 2px;
+    transition: background .12s, border-color .12s; position: relative;
+  }
+  .answers button:hover:not(:disabled) { background: #eaf3ff; border-color: var(--accent); }
+  .answers button:disabled { opacity: .55; cursor: default; }
+  .answers button .key {
+    display: inline-block; min-width: 1.5em; text-align: center; margin-right: 10px;
+    border: 1px solid var(--wiki-border); border-radius: 3px; font-size: .8em;
+    color: var(--wiki-muted); padding: 1px 4px; background: var(--wiki-bg);
+  }
+  .answers button.correct { background: #d5fdf4; border-color: var(--good); }
+  .answers button.wrong { background: #ffe3e3; border-color: var(--bad); }
+  .answers button.reveal { border-color: var(--good); box-shadow: 0 0 0 1px var(--good); }
+
+  .feedback { margin-top: 14px; font-size: .98em; min-height: 1.4em; }
+  .feedback a { color: var(--wiki-link); }
+  .feedback .verdict { font-weight: 700; }
+  .feedback .verdict.good { color: var(--good); }
+  .feedback .verdict.bad { color: var(--bad); }
+
+  .nextbtn {
+    margin-top: 12px; font: inherit; padding: 8px 18px; cursor: pointer;
+    background: var(--accent); color: #fff; border: none; border-radius: 2px;
+  }
+  .nextbtn:hover { background: #2a4b8d; }
+
+  /* Start / end screens */
+  .center-card { text-align: center; padding: 40px 24px; }
+  .center-card .big { font-size: 3em; margin: 10px 0; }
+  .center-card p { margin: 8px 0; color: var(--wiki-muted); }
+  .startbtn {
+    font: inherit; font-size: 1.1em; padding: 10px 28px; margin-top: 16px; cursor: pointer;
+    background: var(--accent); color: #fff; border: none; border-radius: 2px;
+  }
+  .startbtn:hover { background: #2a4b8d; }
+  .rank { font-family: "Linux Libertine", Georgia, serif; font-size: 1.5em; color: var(--accent); }
+  .hidden { display: none; }
+  .countdown { font-size: .85em; color: var(--wiki-muted); margin-top: 8px; }
+  footer { color: var(--wiki-muted); font-size: .8em; padding: 14px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- START SCREEN -->
+  <div id="screen-start" class="article center-card">
+    <h1 class="title" style="border:none;">Personal Life</h1>
+    <div class="big">🕵️</div>
+    <p><strong>Who is it?</strong> Each round shows you the section headings from a
+       celebrity's Wikipedia <em>“Personal life”</em> section — one at a time.
+       The article title stays redacted until you answer.</p>
+    <p>Answer early for more points: the first heading is worth <strong>5</strong>,
+       and the value drops to <strong>1</strong> once five headings are showing.
+       Miss the whole section and you score <strong>0</strong>.</p>
+    <p>10 rounds. Decoys are usually drawn from the same corner of fame.</p>
+    <p id="start-highscore"></p>
+    <button class="startbtn" id="btn-start">Start the quiz</button>
+    <p style="font-size:.85em;margin-top:10px;">Tip: press <strong>1</strong>, <strong>2</strong> or <strong>3</strong> to answer.</p>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="hidden">
+    <div class="hud">
+      <span>Round <span id="hud-round">1</span>/10</span>
+      <span class="points" id="hud-points">0 pts</span>
+    </div>
+    <div class="article">
+      <div class="roundmeta" id="roundmeta"></div>
+      <div class="answers" id="answers"></div>
+      <h1 class="title" id="article-title">???</h1>
+      <h2 class="pl">Personal life</h2>
+      <div id="headings"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="countdown hidden" id="countdown"></div>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="screen-end" class="article center-card hidden">
+    <h1 class="title" style="border:none;">Final score</h1>
+    <div class="big" id="end-score">0</div>
+    <p>out of 50 possible</p>
+    <p class="rank" id="end-rank"></p>
+    <p id="end-highscore"></p>
+    <button class="startbtn" id="btn-again">Play again</button>
+  </div>
+
+</div>
+<footer>Headings sourced from Wikipedia (en.wikipedia.org).</footer>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

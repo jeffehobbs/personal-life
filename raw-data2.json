@@ -1,0 +1,340 @@
+[
+  {
+    "title": "Donald Trump",
+    "page": "Donald Trump",
+    "level": 2,
+    "subheadings": [
+      "Family",
+      "Sexual misconduct allegations and E. Jean Carroll lawsuits",
+      "Relationship with Jeffrey Epstein",
+      "Wealth",
+      "Health",
+      "Religion"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Selena Gomez",
+    "page": "Selena Gomez",
+    "level": 2,
+    "subheadings": [
+      "Beliefs",
+      "Health",
+      "Relationships"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Axl Rose",
+    "page": "Axl Rose",
+    "level": 2,
+    "subheadings": [
+      "Relationships",
+      "Politics"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Leonardo DiCaprio",
+    "page": "Leonardo DiCaprio",
+    "level": 2,
+    "subheadings": [],
+    "category": "film"
+  },
+  {
+    "title": "Mel Gibson",
+    "page": "Mel Gibson",
+    "level": 2,
+    "subheadings": [
+      "Relationships",
+      "Investments",
+      "Philanthropy",
+      "Religion and politics",
+      "Alcohol abuse and legal issues",
+      "Palisades Fire"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Alice Cooper",
+    "page": "Alice Cooper",
+    "level": 2,
+    "subheadings": [
+      "Marriage and relationships",
+      "Use of alcohol and other drugs",
+      "Religion",
+      "Politics",
+      "Sports",
+      "In popular culture"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Michael Jordan",
+    "page": "Michael Jordan",
+    "level": 2,
+    "subheadings": [
+      "Relationships",
+      "Gambling",
+      "Politics"
+    ],
+    "category": "sports"
+  },
+  {
+    "title": "Robert F. Kennedy",
+    "page": "Robert F. Kennedy",
+    "level": 2,
+    "subheadings": [
+      "Wife and children",
+      "Attitudes and approach",
+      "Relationship with family members",
+      "Religious faith and Greek philosophy",
+      "Use and advocacy of psychedelics"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Lyndon B. Johnson",
+    "page": "Lyndon B. Johnson",
+    "level": 2,
+    "subheadings": [
+      "Marriage and children",
+      "Health issues"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Jimmy Carter",
+    "page": "Jimmy Carter",
+    "level": 2,
+    "subheadings": [
+      "Interests, friendships and hobbies",
+      "Beliefs"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Gerald Ford",
+    "page": "Gerald Ford",
+    "level": 2,
+    "subheadings": [
+      "Family",
+      "Civic and fraternal organizations"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "George W. Bush",
+    "page": "George W. Bush",
+    "level": 2,
+    "subheadings": [
+      "Family",
+      "Alcohol abuse",
+      "Hobbies"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Bill Gates",
+    "page": "Bill Gates",
+    "level": 2,
+    "subheadings": [
+      "Marriage, family and divorce",
+      "Public image",
+      "Religious views",
+      "Wealth"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Clara Barton",
+    "page": "Clara Barton",
+    "level": 2,
+    "subheadings": [],
+    "category": "history"
+  },
+  {
+    "title": "Walt Disney",
+    "page": "Walt Disney",
+    "level": 2,
+    "subheadings": [],
+    "category": "history"
+  },
+  {
+    "title": "Howard Hughes",
+    "page": "Howard Hughes",
+    "level": 2,
+    "subheadings": [
+      "Early romances",
+      "Luxury yacht",
+      "1936 automobile collision",
+      "Marriage to Jean Peters",
+      "Connections to Richard Nixon and Watergate"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Hugh Hefner",
+    "page": "Hugh Hefner",
+    "level": 2,
+    "subheadings": [],
+    "category": "history"
+  },
+  {
+    "title": "Barbara Walters",
+    "page": "Barbara Walters",
+    "level": 2,
+    "subheadings": [
+      "Health issues and death"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Larry King",
+    "page": "Larry King",
+    "level": 2,
+    "subheadings": [
+      "Marriages and children",
+      "Estate"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Howard Stern",
+    "page": "Howard Stern",
+    "level": 2,
+    "subheadings": [
+      "Family and relationships",
+      "Other activities"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Bob Barker",
+    "page": "Bob Barker",
+    "level": 2,
+    "subheadings": [
+      "Animal rights",
+      "Lawsuits",
+      "Health and death"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "George Carlin",
+    "page": "George Carlin",
+    "level": 2,
+    "subheadings": [],
+    "category": "history"
+  },
+  {
+    "title": "Robin Williams",
+    "page": "Robin Williams",
+    "level": 2,
+    "subheadings": [
+      "Marriages and children",
+      "Interests",
+      "Religious beliefs",
+      "Philanthropy",
+      "Substance abuse",
+      "Health problems"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Magic Johnson",
+    "page": "Magic Johnson",
+    "level": 2,
+    "subheadings": [
+      "Relationship with Jerry Buss",
+      "Media figure and business interests",
+      "Politics",
+      "HIV activism"
+    ],
+    "category": "sports"
+  },
+  {
+    "title": "Billie Jean King",
+    "page": "Billie Jean King",
+    "level": 2,
+    "subheadings": [],
+    "category": "sports"
+  },
+  {
+    "title": "Ted Williams",
+    "page": "Ted Williams",
+    "level": 2,
+    "subheadings": [],
+    "category": "sports"
+  },
+  {
+    "title": "Mickey Mantle",
+    "page": "Mickey Mantle",
+    "level": 2,
+    "subheadings": [
+      "Alcoholism"
+    ],
+    "category": "sports"
+  },
+  {
+    "title": "Arnold Palmer",
+    "page": "Arnold Palmer",
+    "level": 2,
+    "subheadings": [
+      "Pilot"
+    ],
+    "category": "sports"
+  },
+  {
+    "title": "Kareem Abdul-Jabbar",
+    "page": "Kareem Abdul-Jabbar",
+    "level": 2,
+    "subheadings": [
+      "Religion and name",
+      "Health problems",
+      "Non-athletic honors"
+    ],
+    "category": "sports"
+  },
+  {
+    "title": "Wilt Chamberlain",
+    "page": "Wilt Chamberlain",
+    "level": 2,
+    "subheadings": [
+      "Star status",
+      "Love life",
+      "Relationships",
+      "Politics",
+      "Sexual assault allegation"
+    ],
+    "category": "sports"
+  },
+  {
+    "title": "Jim Brown",
+    "page": "Jim Brown",
+    "level": 2,
+    "subheadings": [],
+    "category": "sports"
+  },
+  {
+    "title": "Larry Bird",
+    "page": "Larry Bird",
+    "level": 2,
+    "subheadings": [],
+    "category": "sports"
+  },
+  {
+    "title": "Bobby Jones (golfer)",
+    "page": "Bobby Jones (golfer)",
+    "level": 2,
+    "subheadings": [],
+    "category": "sports"
+  },
+  {
+    "title": "Willie Mays",
+    "page": "Willie Mays",
+    "level": 2,
+    "subheadings": [],
+    "category": "sports"
+  }
+]

@@ -1,0 +1,680 @@
+[
+  {
+    "title": "George Washington",
+    "page": "George Washington",
+    "level": 2,
+    "subheadings": [],
+    "category": "history"
+  },
+  {
+    "title": "John F. Kennedy",
+    "page": "John F. Kennedy",
+    "level": 2,
+    "subheadings": [
+      "Wife and children",
+      "Popular image",
+      "Health",
+      "Affairs and friendships",
+      "Sports",
+      "Religion"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Eleanor Roosevelt",
+    "page": "Eleanor Roosevelt",
+    "level": 2,
+    "subheadings": [
+      "Early life",
+      "Marriage and family life",
+      "Other relationships"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Theodore Roosevelt",
+    "page": "Theodore Roosevelt",
+    "level": 2,
+    "subheadings": [
+      "First marriage and widowerhood",
+      "Second marriage and widowerhood",
+      "Character and beliefs",
+      "Cattle ranching"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Bill Clinton",
+    "page": "Bill Clinton",
+    "level": 2,
+    "subheadings": [
+      "Health"
+    ],
+    "category": "history"
+  },
+  {
+    "title": "Prince (musician)",
+    "page": "Prince (musician)",
+    "level": 2,
+    "subheadings": [
+      "Family",
+      "Relationships",
+      "Religious beliefs",
+      "Political beliefs and activism",
+      "Philanthropy"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Whitney Houston",
+    "page": "Whitney Houston",
+    "level": 2,
+    "subheadings": [
+      "Religion",
+      "Relationships, marriage, and family",
+      "Sexuality",
+      "Legal issues",
+      "FBI files",
+      "Residences",
+      "Health"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Jay-Z",
+    "page": "Jay-Z",
+    "level": 2,
+    "subheadings": [
+      "Relationship with Beyoncé"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Kanye West",
+    "page": "Kanye West",
+    "level": 2,
+    "subheadings": [
+      "Name change",
+      "Relationships and family",
+      "Legal issues",
+      "Religious beliefs",
+      "Politics",
+      "Mental health"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Bob Dylan",
+    "page": "Bob Dylan",
+    "level": 2,
+    "subheadings": [
+      "Romantic relationships",
+      "Religious beliefs"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Frank Sinatra",
+    "page": "Frank Sinatra",
+    "level": 2,
+    "subheadings": [
+      "Style and personality",
+      "Alleged organized-crime links and Cal Neva Lodge"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Aretha Franklin",
+    "page": "Aretha Franklin",
+    "level": 2,
+    "subheadings": [
+      "Health"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Stevie Wonder",
+    "page": "Stevie Wonder",
+    "level": 2,
+    "subheadings": [
+      "Marriages and children",
+      "Family and health",
+      "Religion and politics",
+      "Ghanaian citizenship"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Ray Charles",
+    "page": "Ray Charles",
+    "level": 2,
+    "subheadings": [
+      "Relationships and children",
+      "Drug abuse and legal problems",
+      "Chess hobby"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Johnny Cash",
+    "page": "Johnny Cash",
+    "level": 2,
+    "subheadings": [
+      "Religious beliefs"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Janis Joplin",
+    "page": "Janis Joplin",
+    "level": 2,
+    "subheadings": [],
+    "category": "music"
+  },
+  {
+    "title": "Jim Morrison",
+    "page": "Jim Morrison",
+    "level": 2,
+    "subheadings": [
+      "Morrison's family",
+      "Relationships"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Dolly Parton",
+    "page": "Dolly Parton",
+    "level": 2,
+    "subheadings": [
+      "Faith",
+      "Marriage",
+      "Health issues"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Willie Nelson",
+    "page": "Willie Nelson",
+    "level": 2,
+    "subheadings": [
+      "Legal issues",
+      "Issues with the Internal Revenue Service"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Billie Eilish",
+    "page": "Billie Eilish",
+    "level": 2,
+    "subheadings": [
+      "Political activism"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Ariana Grande",
+    "page": "Ariana Grande",
+    "level": 2,
+    "subheadings": [
+      "Politics",
+      "Legal dispute",
+      "Relationships"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Miley Cyrus",
+    "page": "Miley Cyrus",
+    "level": 2,
+    "subheadings": [
+      "Sexuality and gender",
+      "Veganism",
+      "Cannabis use",
+      "Relationships"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Nicki Minaj",
+    "page": "Nicki Minaj",
+    "level": 2,
+    "subheadings": [],
+    "category": "music"
+  },
+  {
+    "title": "Cardi B",
+    "page": "Cardi B",
+    "level": 2,
+    "subheadings": [
+      "Relationships",
+      "Legal issues"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Snoop Dogg",
+    "page": "Snoop Dogg",
+    "level": 2,
+    "subheadings": [
+      "Sports",
+      "Religion",
+      "Charity",
+      "Political views and activism",
+      "Cannabis use",
+      "Animal rights",
+      "World record for largest paradise cocktail"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Eminem",
+    "page": "Eminem",
+    "level": 2,
+    "subheadings": [
+      "Family and relationships",
+      "Health problems",
+      "Threats",
+      "Politics",
+      "Faith and beliefs"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Tommy Lee",
+    "page": "Tommy Lee",
+    "level": 2,
+    "subheadings": [
+      "Relationships",
+      "Sex tape",
+      "Legal troubles",
+      "Activism"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Gene Simmons",
+    "page": "Gene Simmons",
+    "level": 2,
+    "subheadings": [],
+    "category": "music"
+  },
+  {
+    "title": "Judy Garland",
+    "page": "Judy Garland",
+    "level": 2,
+    "subheadings": [
+      "Political views",
+      "Final years"
+    ],
+    "category": "music"
+  },
+  {
+    "title": "Elizabeth Taylor",
+    "page": "Elizabeth Taylor",
+    "level": 2,
+    "subheadings": [
+      "Marriages, relationships, and children",
+      "Judaism",
+      "Illness and death",
+      "Los Angeles residence"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Humphrey Bogart",
+    "page": "Humphrey Bogart",
+    "level": 2,
+    "subheadings": [
+      "Children",
+      "Rat Pack",
+      "Extended family and ancestors",
+      "Illness and death"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "James Dean",
+    "page": "James Dean",
+    "level": 2,
+    "subheadings": [
+      "Sexuality"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Johnny Depp",
+    "page": "Johnny Depp",
+    "level": 2,
+    "subheadings": [
+      "Relationships",
+      "Legal issues and allegations",
+      "Alcohol and drug use",
+      "Political views"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Brad Pitt",
+    "page": "Brad Pitt",
+    "level": 2,
+    "subheadings": [
+      "Relationships and marriages",
+      "Children",
+      "Religion",
+      "Abuse allegation",
+      "Alcohol and drug use",
+      "Face blindness",
+      "Artwork",
+      "Business ventures"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Angelina Jolie",
+    "page": "Angelina Jolie",
+    "level": 2,
+    "subheadings": [
+      "Relationships and marriages",
+      "Children",
+      "Cambodian nationality",
+      "Cancer prevention treatment"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Tom Cruise",
+    "page": "Tom Cruise",
+    "level": 2,
+    "subheadings": [
+      "Marriages and relationships",
+      "Litigation",
+      "Scientology advocacy",
+      "Politics",
+      "Controversies"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Will Smith",
+    "page": "Will Smith",
+    "level": 2,
+    "subheadings": [
+      "Relationships and family",
+      "Religious and political views"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "O. J. Simpson",
+    "page": "O. J. Simpson",
+    "level": 2,
+    "subheadings": [
+      "Claims of Simpson having CTE",
+      "Illness and death",
+      "Money owed",
+      "Buffalo Bills Wall of Fame"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Martha Stewart",
+    "page": "Martha Stewart",
+    "level": 2,
+    "subheadings": [],
+    "category": "film"
+  },
+  {
+    "title": "Oprah Winfrey",
+    "page": "Oprah Winfrey",
+    "level": 2,
+    "subheadings": [
+      "Homes",
+      "Romantic partners",
+      "Close friends",
+      "Personal wealth",
+      "Religious views",
+      "Other"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Ellen DeGeneres",
+    "page": "Ellen DeGeneres",
+    "level": 2,
+    "subheadings": [
+      "Wealth and popularity",
+      "Sexual orientation and relationships",
+      "Animal rights and veganism",
+      "Humanitarianism",
+      "Residency"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Kim Kardashian",
+    "page": "Kim Kardashian",
+    "level": 2,
+    "subheadings": [
+      "Relationships",
+      "Religion",
+      "Health and pregnancies",
+      "Wealth",
+      "Legal controversy",
+      "Paris robbery"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Paris Hilton",
+    "page": "Paris Hilton",
+    "level": 2,
+    "subheadings": [
+      "Relationships and family",
+      "Pets",
+      "Privacy and safety",
+      "Legal issues",
+      "Wealth"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Arnold Schwarzenegger",
+    "page": "Arnold Schwarzenegger",
+    "level": 2,
+    "subheadings": [
+      "Early relationships",
+      "Marriage and family",
+      "Accidents, injuries, and other health problems",
+      "Height",
+      "Autobiography",
+      "Vehicles"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Lindsay Lohan",
+    "page": "Lindsay Lohan",
+    "level": 2,
+    "subheadings": [],
+    "category": "film"
+  },
+  {
+    "title": "Charlie Sheen",
+    "page": "Charlie Sheen",
+    "level": 2,
+    "subheadings": [
+      "Family and relationships",
+      "Residences",
+      "Substance abuse and health",
+      "Legal issues",
+      "Feldman allegation",
+      "Political views"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Lucille Ball",
+    "page": "Lucille Ball",
+    "level": 2,
+    "subheadings": [
+      "Communist affiliation"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "David Letterman",
+    "page": "David Letterman",
+    "level": 2,
+    "subheadings": [
+      "Marriages, relationships, and family",
+      "Friendship with Foo Fighters",
+      "Extortion attempt and revelation of affairs",
+      "Stalking incidents",
+      "Interests"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Johnny Carson",
+    "page": "Johnny Carson",
+    "level": 2,
+    "subheadings": [
+      "Political views and activism",
+      "Legal issue",
+      "Religion",
+      "Marriages",
+      "Children",
+      "Philanthropy",
+      "Other interests"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Jay Leno",
+    "page": "Jay Leno",
+    "level": 2,
+    "subheadings": [
+      "Charity",
+      "Love Ride",
+      "Vehicle collection",
+      "Politics"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Rosie O'Donnell",
+    "page": "Rosie O'Donnell",
+    "level": 2,
+    "subheadings": [
+      "Sexual orientation",
+      "Marriages and children",
+      "Health"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Whoopi Goldberg",
+    "page": "Whoopi Goldberg",
+    "level": 2,
+    "subheadings": [],
+    "category": "film"
+  },
+  {
+    "title": "Fred Rogers",
+    "page": "Fred Rogers",
+    "level": 2,
+    "subheadings": [
+      "Sexuality"
+    ],
+    "category": "film"
+  },
+  {
+    "title": "Jim Henson",
+    "page": "Jim Henson",
+    "level": 2,
+    "subheadings": [],
+    "category": "film"
+  },
+  {
+    "title": "Muhammad Ali",
+    "page": "Muhammad Ali",
+    "level": 2,
+    "subheadings": [
+      "Sibling",
+      "Marriages and children",
+      "Religion and beliefs",
+      "Philanthropy, humanitarianism and politics",
+      "Earnings",
+      "Health"
+    ],
+    "category": "sports"
+  },
+  {
+    "title": "Tiger Woods",
+    "page": "Tiger Woods",
+    "level": 2,
+    "subheadings": [
+      "Relationships and children"
+    ],
+    "category": "sports"
+  },
+  {
+    "title": "Serena Williams",
+    "page": "Serena Williams",
+    "level": 2,
+    "subheadings": [],
+    "category": "sports"
+  },
+  {
+    "title": "Joe Namath",
+    "page": "Joe Namath",
+    "level": 2,
+    "subheadings": [
+      "Bachelors III"
+    ],
+    "category": "sports"
+  },
+  {
+    "title": "Mike Tyson",
+    "page": "Mike Tyson",
+    "level": 2,
+    "subheadings": [
+      "Marriages and children",
+      "Religious beliefs",
+      "Diet",
+      "Political views",
+      "Controversies and legal challenges"
+    ],
+    "category": "sports"
+  },
+  {
+    "title": "Babe Ruth",
+    "page": "Babe Ruth",
+    "level": 2,
+    "subheadings": [],
+    "category": "sports"
+  },
+  {
+    "title": "Ben Hogan",
+    "page": "Ben Hogan",
+    "level": 2,
+    "subheadings": [
+      "Health issues"
+    ],
+    "category": "sports"
+  },
+  {
+    "title": "Mark McGwire",
+    "page": "Mark McGwire",
+    "level": 2,
+    "subheadings": [],
+    "category": "sports"
+  },
+  {
+    "title": "Colin Kaepernick",
+    "page": "Colin Kaepernick",
+    "level": 2,
+    "subheadings": [],
+    "category": "sports"
+  }
+]
