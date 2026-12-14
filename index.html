@@ -25,6 +25,20 @@
     --wiki-bg: #f8f9fa; --wiki-paper: #ffffff; --wiki-border: #a2a9b1;
     --wiki-link: #3366cc; --wiki-text: #202122; --wiki-muted: #54595d;
     --accent: #3366cc; --good: #14866d; --bad: #d73333;
+    --accent-solid: #3366cc; --accent-hover: #2a4b8d;
+    --hover-bg: #eaf3ff; --good-bg: #d5fdf4; --bad-bg: #ffe3e3;
+    --soft-border: #eaecf0;
+  }
+  /* Dark mode: follows the OS/browser preference (Wikipedia-dark-ish palette) */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --wiki-bg: #0e1116; --wiki-paper: #171b21; --wiki-border: #4a5157;
+      --wiki-link: #7da7f4; --wiki-text: #e8eaed; --wiki-muted: #9aa0a6;
+      --accent: #7da7f4; --good: #57c9a5; --bad: #f28b82;
+      --accent-solid: #3d6fd4; --accent-hover: #5b8ae8;
+      --hover-bg: rgba(125, 167, 244, .12); --good-bg: rgba(87, 201, 165, .14);
+      --bad-bg: rgba(242, 139, 130, .14); --soft-border: #2c3238;
+    }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -42,12 +56,12 @@
   h1.title {
     font-family: "Linux Libertine", "Georgia", "Times New Roman", serif;
     font-weight: normal; font-size: 1.9em; line-height: 1.3;
-    border-bottom: 1px solid #a2a9b1; padding-bottom: 4px; margin-bottom: 12px;
+    border-bottom: 1px solid var(--wiki-border); padding-bottom: 4px; margin-bottom: 12px;
   }
   .article h2.pl {
     font-family: "Linux Libertine", "Georgia", "Times New Roman", serif;
     font-weight: normal; font-size: 1.45em; margin: 18px 0 6px;
-    border-bottom: 1px solid #a2a9b1; padding-bottom: 2px;
+    border-bottom: 1px solid var(--wiki-border); padding-bottom: 2px;
   }
   .article h3.sub {
     font-family: "Linux Libertine", "Georgia", "Times New Roman", serif;
@@ -74,15 +88,15 @@
     background: var(--wiki-paper); border: 1px solid var(--wiki-border); border-radius: 2px;
     transition: background .12s, border-color .12s; position: relative;
   }
-  .answers button:hover:not(:disabled) { background: #eaf3ff; border-color: var(--accent); }
+  .answers button:hover:not(:disabled) { background: var(--hover-bg); border-color: var(--accent); }
   .answers button:disabled { opacity: .55; cursor: default; }
   .answers button .key {
     display: inline-block; min-width: 1.5em; text-align: center; margin-right: 10px;
     border: 1px solid var(--wiki-border); border-radius: 3px; font-size: .8em;
     color: var(--wiki-muted); padding: 1px 4px; background: var(--wiki-bg);
   }
-  .answers button.correct { background: #d5fdf4; border-color: var(--good); }
-  .answers button.wrong { background: #ffe3e3; border-color: var(--bad); }
+  .answers button.correct { background: var(--good-bg); border-color: var(--good); }
+  .answers button.wrong { background: var(--bad-bg); border-color: var(--bad); }
   .answers button.reveal { border-color: var(--good); box-shadow: 0 0 0 1px var(--good); }
 
   .feedback { margin-top: 14px; font-size: .98em; min-height: 1.4em; }
@@ -93,9 +107,9 @@
 
   .nextbtn {
     margin-top: 12px; font: inherit; padding: 8px 18px; cursor: pointer;
-    background: var(--accent); color: #fff; border: none; border-radius: 2px;
+    background: var(--accent-solid); color: #fff; border: none; border-radius: 2px;
   }
-  .nextbtn:hover { background: #2a4b8d; }
+  .nextbtn:hover { background: var(--accent-hover); }
 
   /* Start / end screens (Wikipedia-article style) */
   .wiki-body p { line-height: 1.6; margin-bottom: 10px; }
@@ -114,20 +128,20 @@
   }
   .infobox table { width: 100%; border-collapse: collapse; }
   .infobox th, .infobox td {
-    padding: 5px 8px; border-top: 1px solid #eaecf0; text-align: left; vertical-align: top;
+    padding: 5px 8px; border-top: 1px solid var(--soft-border); text-align: left; vertical-align: top;
   }
   .infobox th { font-weight: 600; color: var(--wiki-muted); width: 42%; }
   .clear { clear: both; }
   .startbtn {
     font: inherit; font-size: 1.05em; padding: 9px 24px; margin-top: 6px; cursor: pointer;
-    background: var(--accent); color: #fff; border: none; border-radius: 2px;
+    background: var(--accent-solid); color: #fff; border: none; border-radius: 2px;
   }
-  .startbtn:hover { background: #2a4b8d; }
+  .startbtn:hover { background: var(--accent-hover); }
   .startbtns { display: flex; gap: 10px; flex-wrap: wrap; }
   .startbtn.secondary {
     background: transparent; color: var(--accent); border: 1px solid var(--accent);
   }
-  .startbtn.secondary:hover { background: #eaf3ff; }
+  .startbtn.secondary:hover { background: var(--hover-bg); }
   @media (max-width: 520px) {
     .infobox { float: none; width: 100%; margin: 0 0 12px; }
   }
