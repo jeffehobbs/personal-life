@@ -2,14 +2,65 @@
 // Usage: node curate.mjs
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 
-const MIN_SUBS = 3;   // need at least this many subheadings to be a good round
+const MIN_SUBS = 2;   // need at least this many subheadings to be a good round
 const MAX_SUBS = 8;   // rounds longer than this drag; trim (keep first MAX)
+
+// Excluded for taste / policy / ambiguity. Matched against display title AND page.
+const BLOCKLIST = new Set([
+  "R. Kelly",            // excluded for taste
+  "Sean Combs", "Diddy", "P. Diddy",
+  "Bill Cosby",
+  "Woody Allen",
+  "Roman Polanski",
+  "Bob Hope",            // English-born; American-candidates policy
+  "Kane (wrestler)", "Kane", // display name too ambiguous
+]);
 
 // Some candidates were fetched under a batch whose category doesn't fit the
 // person. Map page -> corrected category so decoys stay in the same "corner".
+// (Discovery-sourced batch-4 tags proved unreliable — corrected below.)
 const CATEGORY_OVERRIDES = {
   "Robin Williams": "film",   // actor/comedian, not history
   "Bob Barker": "film",       // TV host, not history
+  // batch-4 mis-tags (actors/comedians tagged music or sports, etc.)
+  "Adam Sandler": "film",
+  "John Stamos": "film",
+  "Patrick Swayze": "film",
+  "Matthew Broderick": "film",
+  "Don Johnson": "film",
+  "John C. Reilly": "film",
+  "Neil Patrick Harris": "film",
+  "Leonard Nimoy": "film",
+  "Danny Kaye": "film",
+  "Fred Astaire": "film",
+  "Mickey Rooney": "film",
+  "Billy Crystal": "film",
+  "Burt Reynolds": "film",
+  "Dean Martin": "film",
+  "Denzel Washington": "film",
+  "Jamie Foxx": "film",
+  "Tom Selleck": "film",
+  "Michael Crichton": "film",
+  "Paul Newman": "film",
+  "Jaclyn Smith": "film",
+  "Jerry Mathers": "film",
+  "Christopher Atkins": "film",
+  "Yvette Mimieux": "film",
+  "Aarti Sequeira": "film",
+  "Demi Lovato": "music",
+  "Janelle Monáe": "music",
+  "King Princess": "music",
+  "Harry Belafonte": "music",
+  "Leonard Bernstein": "music",
+  "Irving Berlin": "music",
+  "Fred Durst": "music",
+  "Emilio Estefan": "music",
+  "Anna Gordy Gaye": "music",
+  "Tom Paxton": "music",
+  "Josh Allen": "sports",
+  "Hines Ward": "sports",
+  "Dean Smith": "sports",
+  "Bob Dole": "history",
 };
 
 const clean = (s) => s.replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
@@ -26,6 +77,7 @@ for (const r of raw) {
     .replace(/\s*-\s*Wikipedia$/, "")
     .replace(/\s*\([^)]*\)\s*$/, "")  // drop disambiguation suffix, e.g. "Prince (musician)"
     .trim();
+  if (BLOCKLIST.has(title) || BLOCKLIST.has(r.page)) { dropped.push([title, "blocklisted"]); continue; }
   const subs = [...new Set(r.subheadings.map(clean).filter(Boolean))];
   if (seen.has(title)) { dropped.push([title, "duplicate"]); continue; }
   if (subs.length < MIN_SUBS) { dropped.push([title, `only ${subs.length} subheading(s)`]); continue; }
