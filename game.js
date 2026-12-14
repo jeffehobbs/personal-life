@@ -350,4 +350,11 @@
     if (!muted) play("roundStart"); // confirmation chirp, also unlocks audio
   });
   renderMute();
+
+  // PWA: register the service worker (no-op where unsupported, e.g. file://)
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
 })();

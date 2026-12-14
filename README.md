@@ -21,6 +21,16 @@ for more points.
 Just open `index.html` in a browser — no server or build step required.
 (Or serve it: `python3 -m http.server 8000`.)
 
+## PWA / offline play
+
+The game is an installable PWA: `site.webmanifest` plus a `sw.js` service
+worker that caches the app and your question set. Service workers require
+http(s), so install/offline play works on the
+[GitHub Pages URL](https://jeffehobbs.github.io/personal-life/) or when
+serving the folder locally — not via `file://`. On phones, use the browser's
+"Install" / "Add to Home Screen" option; the installed app then plays fully
+offline with the last-synced questions.
+
 ## How the data is built
 
 The game ships with a baked-in dataset (`data.js`) and never calls Wikipedia at
