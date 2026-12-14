@@ -23,11 +23,11 @@
   const setHigh = (v) => localStorage.setItem("personalLifeHigh", String(v));
 
   const RANKS = [
-    [45, "Arbitration Committee — your rulings are binding policy"],
-    [35, "Bureaucrat — you hand out admin bits like candy"],
-    [25, "Administrator — the mop is yours, use it wisely"],
-    [15, "Extended confirmed — your account has arrived"],
-    [0, "IP editor — anonymous, unverified, and unbothered"],
+    [45, "Excellent"],
+    [35, "Very Good"],
+    [25, "Good"],
+    [15, "Fair"],
+    [0, "Needs Work"],
   ];
 
   let pool = [], roundIdx = 0, score = 0;
